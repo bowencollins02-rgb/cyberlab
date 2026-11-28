@@ -1,0 +1,121 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CyberLab | Knowledge Arena</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<style>
+.quiz-wrap {max-width:850px;margin:40px auto;padding:25px}
+.question-card {background:#101722;border:1px solid #202b38;border-radius:12px;padding:28px;margin-top:20px}
+.option {display:block;width:100%;text-align:left;padding:16px;margin:12px 0;border:1px solid #263747;border-radius:8px;color:#e9f2f7}
+.option.selected {border-color:#00ffa3;background:#10251f}
+.option:disabled {cursor:default;opacity:1}
+#result {margin-top:25px;color:#00ffa3;font-size:20px}
+</style>
+</head>
+<body>
+<div class="quiz-wrap">
+<a href="/" style="color:#00ffa3">← Dashboard</a>
+<p class="sub">CYBERLAB / KNOWLEDGE ARENA</p>
+<h1 style="margin-top:20px">Security Challenge</h1>
+<p style="color:#82909e;margin-top:10px">Test your cybersecurity knowledge.</p>
+
+<div class="stats">
+<div class="stat"><p>QUESTION</p><h2 id="number">1/10</h2></div>
+<div class="stat"><p>SCORE</p><h2 id="score">0</h2></div>
+</div>
+
+<div class="question-card">
+<h3 id="question"></h3>
+<div id="options"></div>
+<p id="feedback"></p>
+<button id="next" onclick="nextQuestion()" disabled>Next question →</button>
+<h2 id="result"></h2>
+<button id="restart" onclick="restartQuiz()" style="display:none">Try again</button>
+</div>
+</div>
+
+<script>
+const questions = [
+{q:"What does cybersecurity protect?",o:["Digital systems and data","Only computer screens","Office furniture","Printed books"],a:0},
+{q:"What is phishing?",o:["A hardware upgrade","A deceptive attempt to steal information","A network cable","A backup method"],a:1},
+{q:"Which password is generally strongest?",o:["password123","12345678","Blue!River#92Stone","myname"],a:2},
+{q:"What does MFA stand for?",o:["Multiple File Access","Multi-Factor Authentication","Main Firewall Application","Manual File Arrangement"],a:1},
+{q:"What is a firewall used for?",o:["Filtering network traffic","Charging a laptop","Editing photos","Printing documents"],a:0},
+{q:"What should you do with a suspicious email?",o:["Open every attachment","Reply with your password","Verify it through official channels","Forward it to everyone"],a:2},
+{q:"What does HTTPS help provide?",o:["A secure connection using encryption","Unlimited internet speed","Free storage","Automatic backups"],a:0},
+{q:"What is malware?",o:["A computer monitor","Malicious software","A programming language","A network provider"],a:1},
+{q:"Why are software updates important?",o:["They only change wallpapers","They can fix security vulnerabilities","They remove all passwords","They disable security"],a:1},
+{q:"What is ethical hacking?",o:["Testing systems with permission","Accessing any system secretly","Stealing private data","Disabling networks"],a:0}
+];
+
+let current=0,score=0,selected=false;
+
+function loadQuestion(){
+selected=false;
+const q=questions[current];
+document.getElementById("number").textContent=(current+1)+"/"+questions.length;
+document.getElementById("question").textContent=q.q;
+document.getElementById("feedback").textContent="";
+document.getElementById("next").disabled=true;
+document.getElementById("options").innerHTML="";
+
+q.o.forEach((option,i)=>{
+const btn=document.createElement("button");
+btn.className="option";
+btn.textContent=String.fromCharCode(65+i)+". "+option;
+btn.onclick=()=>choose(i,btn);
+document.getElementById("options").appendChild(btn);
+});
+}
+
+function choose(i,btn){
+if(selected)return;
+selected=true;
+const correct=questions[current].a;
+document.querySelectorAll(".option").forEach(b=>b.disabled=true);
+if(i===correct){
+score+=10;
+btn.classList.add("selected");
+document.getElementById("feedback").textContent="Correct! +10 points";
+}else{
+document.getElementById("feedback").textContent="Not quite. Correct answer: "+questions[current].o[correct];
+}
+document.getElementById("score").textContent=score;
+document.getElementById("next").disabled=false;
+}
+
+function nextQuestion(){
+if(!selected)return;
+current++;
+if(current>=questions.length){
+finishQuiz();
+}else{
+loadQuestion();
+}
+}
+
+function finishQuiz(){
+document.getElementById("question").textContent="Challenge completed!";
+document.getElementById("options").innerHTML="";
+document.getElementById("feedback").textContent="";
+document.getElementById("next").style.display="none";
+document.getElementById("result").textContent="Your score: "+score+"/100";
+document.getElementById("restart").style.display="inline-block";
+localStorage.setItem("cyberlabHighScore",Math.max(score,Number(localStorage.getItem("cyberlabHighScore")||0)));
+}
+
+function restartQuiz(){
+current=0;score=0;
+document.getElementById("score").textContent=0;
+document.getElementById("next").style.display="inline-block";
+document.getElementById("restart").style.display="none";
+document.getElementById("result").textContent="";
+loadQuestion();
+}
+loadQuestion();
+</script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ lesson.title }} | CyberLab</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<main style="margin-left:0;max-width:950px;margin:auto;padding:40px;">
+    <a href="/lessons" style="color:#00ffa3;text-decoration:none;">← Back to lessons</a>
+
+    <p class="sub" style="margin-top:35px;">CYBERLAB / MODULE {{ lesson.id }}</p>
+
+    <h1 style="font-size:36px;margin:20px 0;">{{ lesson.title }}</h1>
+
+    <div class="course" style="margin-top:30px;">
+        <h3>LESSON OVERVIEW</h3>
+        <p style="font-size:15px;margin-top:20px;line-height:2;">
+            {{ lesson.content }}
+        </p>
+
+        <button onclick="markLesson({{ lesson.id }})">
+            Mark as completed
+        </button>
+
+        <p id="completion" style="margin-top:15px;color:#00ffa3;"></p>
+    </div>
+
+    <a href="/lessons" class="btn">BACK TO MODULES</a>
+</main>
+
+<script>
+function markLesson(id) {
+    let completed = JSON.parse(localStorage.getItem("cyberlabCompleted") || "[]");
+
+    if (!completed.includes(id - 1)) {
+        completed.push(id - 1);
+        localStorage.setItem("cyberlabCompleted", JSON.stringify(completed));
+    }
+
+    document.getElementById("completion").textContent =
+        "✓ Module completed successfully!";
+}
+</script>
+</body>
+</html>

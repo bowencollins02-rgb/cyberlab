@@ -1,0 +1,132 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberLab | Learn Cybersecurity</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>CYBER<span>LAB</span></h2>
+    <p class="sub">SECURITY ACADEMY</p>
+
+    <nav>
+        <a class="active" href="#dashboard">◈ Dashboard</a>
+       <a href="/lessons">⌘ Learning Hub</a>
+        <a href="#tools">⚡ Security Tools</a>
+        <a href="#quiz">▣ Knowledge Quiz</a>
+    </nav>
+
+    <div class="side-bottom">CYBERLAB v1.0</div>
+</div>
+
+<main>
+    <header>
+        <div>
+            <p class="sub">SECURITY ACADEMY / OVERVIEW</p>
+            <h1>Welcome to CyberLab</h1>
+        </div>
+        <div class="status">● SYSTEM ONLINE</div>
+    </header>
+
+    <section class="hero" id="dashboard">
+        <div>
+            <p class="green">YOUR DIGITAL SECURITY JOURNEY STARTS HERE</p>
+            <h2>Think like a defender.<br>Understand the digital world.</h2>
+            <p>Learn cybersecurity through interactive lessons, practical tools and challenges.</p>
+            <a href="#learn" class="btn">START LEARNING →</a>
+        </div>
+        <div class="orb">CYBER<br>LAB</div>
+    </section>
+
+    <section class="stats">
+        <div class="stat"><p>COURSES</p><h2>06</h2><small>Available modules</small></div>
+        <div class="stat"><p>SECURITY TOOLS</p><h2>04</h2><small>Interactive tools</small></div>
+        <div class="stat"><p>YOUR PROGRESS</p><h2 id="progress">0%</h2><small>Learning progress</small></div>
+    </section>
+
+    <section id="learn">
+        <div class="section-title">
+            <div><p class="sub">EXPLORE AND LEARN</p><h2>Learning Modules</h2></div>
+        </div>
+
+        <div class="courses">
+            <article class="course">
+                <span>01 / FUNDAMENTALS</span>
+                <h3>Cybersecurity Basics</h3>
+                <p>Understand threats, vulnerabilities and digital protection.</p>
+                <button onclick="completeCourse(0)">Start module →</button>
+            </article>
+            <article class="course">
+                <span>02 / NETWORKS</span>
+                <h3>Network Security</h3>
+                <p>Learn how networks communicate and stay protected.</p>
+                <button onclick="completeCourse(1)">Start module →</button>
+            </article>
+            <article class="course">
+                <span>03 / DEFENCE</span>
+                <h3>Password Security</h3>
+                <p>Explore authentication and password safety.</p>
+                <button onclick="completeCourse(2)">Start module →</button>
+            </article>
+            <article class="course">
+                <span>04 / AWARENESS</span>
+                <h3>Phishing Detection</h3>
+                <p>Recognize suspicious messages and online scams.</p>
+                <button onclick="completeCourse(3)">Start module →</button>
+            </article>
+            <article class="course">
+                <span>05 / PRIVACY</span>
+                <h3>Digital Privacy</h3>
+                <p>Understand data protection and online privacy.</p>
+                <button onclick="completeCourse(4)">Start module →</button>
+            </article>
+            <article class="course">
+                <span>06 / ETHICS</span>
+                <h3>Ethical Hacking</h3>
+                <p>Discover responsible security testing principles.</p>
+                <button onclick="completeCourse(5)">Start module →</button>
+            </article>
+        </div>
+    </section>
+
+    <section id="tools">
+        <p class="sub">PRACTICAL LEARNING</p>
+        <h2>Security Tools</h2>
+        <div class="tools">
+            <div class="tool">
+                <h3>Password Checker</h3>
+                <input id="password" type="password" placeholder="Enter a sample password">
+                <button onclick="checkPassword()">Analyze password</button>
+                <p id="passwordResult">Waiting for input...</p>
+            </div>
+            <div class="tool">
+                <h3>Phishing Awareness</h3>
+                <p>Learn to identify suspicious links, unexpected attachments and unusual requests.</p>
+                <button onclick="showPhishing()">Start challenge</button>
+                <p id="phishingResult"></p>
+            </div>
+        </div>
+    </section>
+
+    <section id="quiz">
+        <p class="sub">TEST YOUR KNOWLEDGE</p>
+        <h2>Quick Quiz</h2>
+        <div class="quiz">
+            <h3>What is phishing?</h3>
+            <button onclick="answer(false)">A computer hardware upgrade</button>
+            <button onclick="answer(true)">A deceptive attempt to steal information</button>
+            <button onclick="answer(false)">A type of internet cable</button>
+            <p id="quizResult">Choose your answer.</p>
+        </div>
+    </section>
+
+    <footer>CYBERLAB © 2026 | LEARN. DEFEND. PROTECT.</footer>
+</main>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learning Hub | CyberLab</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<main style="margin-left:0;max-width:1200px;margin:auto;padding:40px;">
+    <a href="/" style="color:#00ffa3;text-decoration:none;">← Dashboard</a>
+    <p class="sub">CYBERLAB / LEARNING HUB</p>
+    <h1 style="margin:20px 0;">Learning Modules</h1>
+    <p style="color:#82909e;">Choose a module and expand your cybersecurity knowledge.</p>
+
+    <div class="courses">
+        {% for lesson in lessons %}
+        <article class="course">
+            <span>MODULE {{ "%02d"|format(lesson.id) }}</span>
+            <h3>{{ lesson.title }}</h3>
+            <p>{{ lesson.description }}</p>
+            <a href="/lesson/{{ lesson.id }}" class="btn">Open lesson →</a>
+        </article>
+        {% endfor %}
+    </div>
+</main>
+</body>
+</html>
